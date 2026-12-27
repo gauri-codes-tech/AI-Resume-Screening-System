@@ -3,7 +3,7 @@ import plotly.express as px
 import pandas as pd
 import os
 
-from resume_parser.parser import extract_text
+from resume_parser.parser import extract_text, extract_contact_details
 from utils.skill_extractor import extract_skills
 from utils.ai_matcher import analyze_resume_with_ai
 from utils.resume_validator import is_resume
@@ -264,6 +264,7 @@ if st.button("🔍 Analyze Resume", use_container_width=True):
         with st.spinner("🤖 AI is analyzing the resume..."):
 
             resume_text = extract_text(resume)
+            email, phone = extract_contact_details(resume_text)
 
             if not is_resume(resume_text):
 
@@ -296,9 +297,6 @@ if st.button("🔍 Analyze Resume", use_container_width=True):
             skill_score = ai_results["skill_score"]
 
             candidate_name = os.path.splitext(resume.name)[0]
-
-            email = "Not detected"
-            phone = "Not detected"
 
             if score >= 80:
 
@@ -634,10 +632,6 @@ with col2:
 
 st.divider()
 
-
-# ---------------- RECENT CANDIDATES ----------------
-
-
 # ---------------- RECENT CANDIDATES ----------------
 
 st.markdown("## 👥 Recent Candidates")
@@ -674,9 +668,6 @@ except Exception as e:
 
 
 st.divider()
-
-# ---------------- ANALYTICS ----------------
-
 # ---------------- ANALYTICS ----------------
 
 st.markdown("## 📈 Analytics")
